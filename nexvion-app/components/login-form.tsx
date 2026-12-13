@@ -59,7 +59,7 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
     try {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      router.push("/properties");
+      window.location.href = "/properties";
     } catch (error: unknown) {
       const m = error instanceof Error ? error.message : "An error occurred";
       if (m.includes("Invalid login credentials")) setError(t.invalid);
