@@ -18,10 +18,10 @@ export async function AuthButton() {
     </div>
   ) : (
     <div className="flex gap-2">
-      <Button asChild size="sm" variant={"outline"}>
+      <Button asChild size="sm" variant={"outline"} className="border-[#f5b82e] bg-transparent text-white hover:bg-white/10 hover:text-white">
         <Link href="/auth/login">Sign in</Link>
       </Button>
-      <Button asChild size="sm" variant={"default"}>
+      <Button asChild size="sm" variant={"default"} className="bg-[#f5b82e] text-[#0b1530] hover:bg-[#f5b82e]/90">
         <Link href="/auth/sign-up">Sign up</Link>
       </Button>
     </div>
