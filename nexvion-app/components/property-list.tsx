@@ -16,6 +16,14 @@ export type Property = {
   property_images?: { file_path: string }[] | null;
 };
 
+const FILTERS = [
+  ["all", "All", "सर्व"],
+  ["flat", "Flats", "फ्लॅट"],
+  ["home", "Homes & Villas", "घर / व्हिला"],
+  ["plot", "Plots & Land", "प्लॉट / जमीन"],
+  ["commercial", "Shops", "दुकान"],
+] as const;
+
 const L = {
   en: {
     title: "Available properties",
@@ -41,12 +49,43 @@ const L = {
   },
 };
 
-export function PropertyList({ items, failed }: { items: Property[]; failed: boolean }) {
+export function PropertyList({
+  items,
+  failed,
+  active,
+}: {
+  items: Property[];
+  failed: boolean;
+  active: string;
+}) {
   const { lang } = useT();
   const l = L[lang];
   return (
     <section className="mx-auto max-w-5xl px-5 py-10">
-      <div className="mb-6 flex items-center justify-between gap-3"><h1 className="text-2xl font-bold text-[#0b1530]">{l.title}</h1><a href="/properties/new" className="rounded-lg bg-[#0b1530] px-4 py-2 text-sm font-bold text-[#f5b82e]">+ {lang === "mr" ? "प्रॉपर्टी जोडा" : "Add property"}</a></div>
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold text-[#0b1530]">{l.title}</h1>
+        <a
+          href="/properties/new"
+          className="rounded-lg bg-[#0b1530] px-4 py-2 text-sm font-bold text-[#f5b82e]"
+        >
+          + {lang === "mr" ? "प्रॉपर्टी जोडा" : "Add property"}
+        </a>
+      </div>
+      <div className="mb-6 flex flex-wrap gap-2">
+        {FILTERS.map((f) => (
+          <a
+            key={f[0]}
+            href={f[0] === "all" ? "/properties" : "/properties?type=" + f[0]}
+            className={`rounded-full border px-4 py-1.5 text-sm font-semibold ${
+              active === f[0]
+                ? "border-[#f5b82e] bg-[#0b1530] text-[#f5b82e]"
+                : "border-slate-300 bg-white"
+            }`}
+          >
+            {lang === "mr" ? f[2] : f[1]}
+          </a>
+        ))}
+      </div>
       {failed && <p className="text-red-600">{l.error}</p>}
       {!failed && items.length === 0 && (
         <div className="rounded-xl border-2 border-[#f5b82e]/60 bg-white p-8 text-center">
@@ -67,7 +106,13 @@ export function PropertyList({ items, failed }: { items: Property[]; failed: boo
             "https://wa.me/919321880004?text=" +
             encodeURIComponent(`${l.msg}: ${p.title ?? ""} (ID ${p.id.slice(0, 8)})`);
           return (
-            <div key={p.id} className="rounded-xl border bg-white p-5 shadow-sm">{p.property_images?.[0] ? (<img src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/property-images/${p.property_images[0].file_path}`} alt={p.title ?? ""} className="mb-3 h-48 w-full rounded-lg object-cover" />) : null}
+            <div key={p.id} className="rounded-xl border bg-white p-5 shadow-sm">
+              {p.property_images?.[0] ? (                <img
+                  src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/property-images/${p.property_images[0].file_path}`}
+                  alt={p.title ?? ""}
+                  className="mb-3 h-48 w-full rounded-lg object-cover"
+                />
+              ) : null}
               <div className="flex flex-wrap gap-2 text-xs font-semibold">
                 {p.property_type && (
                   <span className="rounded-full bg-[#0b1530] px-3 py-1 text-white">{p.property_type}</span>
