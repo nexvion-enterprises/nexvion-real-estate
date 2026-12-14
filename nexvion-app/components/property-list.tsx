@@ -13,6 +13,7 @@ export type Property = {
   bedrooms: number | null;
   bathrooms: number | null;
   area_sqft: number | null;
+  property_images?: { file_path: string }[] | null;
 };
 
 const L = {
@@ -66,7 +67,7 @@ export function PropertyList({ items, failed }: { items: Property[]; failed: boo
             "https://wa.me/919321880004?text=" +
             encodeURIComponent(`${l.msg}: ${p.title ?? ""} (ID ${p.id.slice(0, 8)})`);
           return (
-            <div key={p.id} className="rounded-xl border bg-white p-5 shadow-sm">
+            <div key={p.id} className="rounded-xl border bg-white p-5 shadow-sm">{p.property_images?.[0] ? (<img src={`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/property-images/${p.property_images[0].file_path}`} alt={p.title ?? ""} className="mb-3 h-48 w-full rounded-lg object-cover" />) : null}
               <div className="flex flex-wrap gap-2 text-xs font-semibold">
                 {p.property_type && (
                   <span className="rounded-full bg-[#0b1530] px-3 py-1 text-white">{p.property_type}</span>
