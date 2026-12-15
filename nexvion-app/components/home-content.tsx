@@ -6,6 +6,7 @@ const WA = "https://wa.me/919321880004";
 export function HomeContent() {
   const { t } = useT();
   const icons = ["🏢", "🏡", "🌿", "🏪"];
+  const links = ["/properties?type=flat", "/properties?type=home", "/properties?type=plot", "/properties?type=commercial"];
   return (
     <div className="w-full">
       <section className="bg-[#0b1530] px-5 py-16 text-center text-white">
@@ -32,11 +33,11 @@ export function HomeContent() {
         <h2 className="mb-8 text-center text-2xl font-bold text-[#0b1530]">{t.catTitle}</h2>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {t.cats.map((c, i) => (
-            <div key={i} className="rounded-xl border-2 border-[#f5b82e]/60 bg-white p-5 text-center shadow-sm">
+            <a key={i} href={links[i]} className="block rounded-xl border-2 border-[#f5b82e]/60 bg-white p-5 text-center shadow-sm transition hover:shadow-md">
               <div className="text-4xl">{icons[i]}</div>
               <div className="mt-3 text-lg font-bold text-[#0b1530]">{c.t}</div>
               <div className="mt-1 text-sm text-slate-600">{c.d}</div>
-            </div>
+            </a>
           ))}
         </div>
         <p className="mt-6 text-center text-sm text-slate-600">{t.prices}</p>
