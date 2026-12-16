@@ -1,6 +1,6 @@
 "use client";
 import { useT } from "@/components/language-provider";
-import { HeroScene } from "@/components/hero-scene";
+import { HeroPhoto } from "@/components/hero-photo";
 
 const WA = "https://wa.me/919321880004";
 
@@ -10,7 +10,7 @@ export function HomeContent() {
   const links = ["/properties?type=flat", "/properties?type=home", "/properties?type=plot", "/properties?type=commercial"];
   return (
     <div className="w-full">
-      <section className="relative isolate overflow-hidden bg-[#0b1530] px-5 pb-44 pt-16 text-center text-white md:pb-56"><HeroScene />
+      <section className="relative isolate overflow-hidden bg-[#0b1530] px-5 pb-44 pt-16 text-center text-white md:pb-56"><HeroPhoto />
         <span className="inline-block rounded-full bg-[#f5b82e] px-4 py-1 text-sm font-bold text-[#0b1530]">
           {t.heroBadge}
         </span>
