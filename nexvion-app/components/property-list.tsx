@@ -14,6 +14,7 @@ export type Property = {
   bathrooms: number | null;
   area_sqft: number | null;
   property_images?: { file_path: string }[] | null;
+  video_url?: string | null;
 };
 
 const FILTERS = [
@@ -131,6 +132,7 @@ export function PropertyList({
               <p className="mt-3 text-xl font-extrabold text-[#0b1530]">
                 {p.price != null && Number(p.price) > 0 ? `₹ ${Number(p.price).toLocaleString("en-IN")}` : l.ask}
               </p>
+              {p.video_url && p.video_url.startsWith("http") && (<a href={p.video_url} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-bold text-[#0b1530] underline">▶ व्हिडिओ पहा · Watch video</a>)}
               <a
                 href={wa}
                 target="_blank"

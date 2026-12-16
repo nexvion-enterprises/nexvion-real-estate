@@ -33,7 +33,7 @@ export function AddPropertyForm({ userId }: { userId: string }) {
   const mr = lang === "mr";
   const [f, setF] = useState({
     title: "", listing_type: "sale", property_type: "flat", price: "",
-    city: "Neral", location: "", bedrooms: "", bathrooms: "", area_sqft: "", description: "",
+    city: "Neral", location: "", bedrooms: "", bathrooms: "", area_sqft: "", description: "", video_url: "",
   });
   const [files, setFiles] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
@@ -61,7 +61,7 @@ export function AddPropertyForm({ userId }: { userId: string }) {
         id,
         seller_id: userId,
         title: f.title.trim(),
-        description: f.description.trim() || null,
+        description: f.description.trim() || null, video_url: f.video_url.trim() || null,
         property_type: f.property_type,
         listing_type: f.listing_type,
         price,
@@ -136,6 +136,7 @@ export function AddPropertyForm({ userId }: { userId: string }) {
         <input className={inp} type="number" inputMode="numeric" placeholder={mr ? "चौ. फूट" : "Area sqft"} value={f.area_sqft} onChange={(e) => set("area_sqft", e.target.value)} />
       </div>
       <textarea className={inp} rows={4} placeholder={mr ? "माहिती (ऐच्छिक)" : "Description (optional)"} value={f.description} onChange={(e) => set("description", e.target.value)} />
+      <input className={inp} placeholder={mr ? "व्हिडिओ लिंक (Instagram / YouTube, ऐच्छिक)" : "Video link (Instagram / YouTube, optional)"} value={f.video_url} onChange={(e) => set("video_url", e.target.value)} />
       <div>
         <label className="mb-1 block text-sm font-semibold">{mr ? "फोटो (जास्तीत जास्त ६)" : "Photos (up to 6)"}</label>
         <input type="file" accept="image/*" multiple onChange={(e) => setFiles(Array.from(e.target.files ?? []).slice(0, 6))} />

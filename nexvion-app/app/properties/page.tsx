@@ -17,7 +17,7 @@ async function PropertyData({ searchParams }: { searchParams: Promise<{ type?: s
   let q = supabase
     .from("properties")
     .select(
-      "id,title,description,property_type,listing_type,price,city,location,bedrooms,bathrooms,area_sqft,property_images(file_path)"
+      "id,title,description,property_type,listing_type,price,city,location,bedrooms,bathrooms,area_sqft,video_url,property_images(file_path)"
     )
     .eq("status", "approved");
   if (types) q = q.in("property_type", types);
